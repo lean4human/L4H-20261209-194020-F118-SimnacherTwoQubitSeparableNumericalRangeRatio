@@ -24,6 +24,30 @@
           "value": "该猜想确定单个双量子比特可观测量的可分数值域相对长度的最小值。第一节 B 小节指出，较小的比值通常使实验置信区域更容易与可分数值域不相交，从而有利于纠缠检测。"
         }
       },
+      "review": {
+        "boundary_cases": "A scalar observable gives a singleton ordinary range with zero length. The positive-length premise excludes this case. Ordinary lengths are finite by boundedness of expectation values on the compact state space.",
+        "correspondence": {
+          "conclusion": "Every eligible observable has separable length divided by ordinary length at least one half. There exists an eligible observable for which this ratio equals one half.",
+          "correspondence": "The local Lean state and range definitions give the same sets as the manuscript. Real parts leave the trace expectations unchanged for Hermitian inputs, and the least-element predicate enforces the lower bound and its attainment.",
+          "definitions": "Definition One restricts trace expectations to a specified state set. Equation One describes separability by convex combinations of tensor products, and Definition Two specifies the length ratio in the one-measurement case.",
+          "hypotheses": "The observable is Hermitian on the complex tensor product of two two-dimensional Hilbert spaces. Definition Two uses independent measurements. In Proposition Three, a single observable remains independent after removing its scalar part exactly when its ordinary range has positive length.",
+          "reviewer": "site-review-EjngOLudqURHkfBcGONl7RE1IRKvy4CPXBBJaX2JDM0",
+          "scope": "The proposition covers one measurement on exactly two qubits. The jointly measured area conjectures and the convex-body projection questions have their own statements and proof obligations.",
+          "source_statement": "Page four of arXiv version one, Section Two B, states in Conjecture Eight that the minimal volume ratio for a single measurement on a two-qubit system is one half. The frozen English and Chinese statements express this same minimum as an attained universal lower bound."
+        },
+        "dependencies": "The frozen target imports Mathlib for complex matrices, positivity, Kronecker products, traces, real Lebesgue measure and least elements. The fixed Trureturing result is imported by the proposed solution file.",
+        "domains": "The joint system consists of complex matrices with row and column indices given by pairs of two-element indices. The ranges are real sets, and their Lebesgue lengths and quotient take values in the extended nonnegative reals.",
+        "evidence": {
+          "audit_sha256": "39a7353a1407395e02a302d9d3e9d42ea95f154982f1038e0b3bf0df1da60246",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa6ecd4aaaf90ce64823f7df8af6f51329a8635b330c9dd827a50ead035c4adb"
+        },
+        "nonvacuity": "The Bell-state projector given immediately after the conjecture has an ordinary numerical range of length one. It supplies an admissible observable and gives the separable length ratio of one half.",
+        "preparer": "site-publication-72a303ce5074149bf8f43a2d28515b661c35b52a",
+        "reviewer": "site-review-EjngOLudqURHkfBcGONl7RE1IRKvy4CPXBBJaX2JDM0",
+        "source_sha256": "4259064553a8e8c2614456a408452e76759510780c63b1fc9cff5fa8cfd1d9c5",
+        "target_digest": "c03aa7f84597f376cf795cb6d808f252b3184e3fc9a86aef94ba36a23ed64bfd"
+      },
       "source": {
         "authors": [
           "Timo Simnacher",
@@ -37,7 +61,7 @@
         "revision": "72a303ce5074149bf8f43a2d28515b661c35b52a",
         "sha256": "4259064553a8e8c2614456a408452e76759510780c63b1fc9cff5fa8cfd1d9c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c03aa7f84597f376cf795cb6d808f252b3184e3fc9a86aef94ba36a23ed64bfd"
     }
   }
