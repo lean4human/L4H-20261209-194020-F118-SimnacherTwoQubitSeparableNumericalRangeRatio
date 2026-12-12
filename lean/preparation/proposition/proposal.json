@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L(A)$ and $L_{\\mathrm{Sep}}(A)$ be the numerical ranges of a single Hermitian observable $A$ on $\\mathbb C^2\\otimes\\mathbb C^2$, over all density matrices and over separable density matrices, respectively.",
+      "id": "observable-domain",
+      "lean_fragment": "IsLeast {r : ℝ≥0∞ | ∃ A : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,\n    A.IsHermitian ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is a positive semidefinite complex $4\\times4$ matrix $\\rho$ with $\\operatorname{Tr}\\rho=1$.",
+      "id": "density-states",
+      "lean_fragment": "def SimnacherTwoQubit.IsDensity\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A separable density matrix is a finite convex combination of products of local $2\\times2$ density matrices, equivalently a trace-one finite sum of Kronecker products of positive semidefinite local matrices.",
+      "id": "separable-states",
+      "lean_fragment": "def SimnacherTwoQubit.separableCone\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  ∃ k : ℕ,\n    ∃ A : Fin k → Matrix (Fin 2) (Fin 2) ℂ,\n      ∃ B : Fin k → Matrix (Fin 2) (Fin 2) ℂ,\n        (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧\n          ρ = ∑ i : Fin k, A i ⊗ₖ B i\n\n/-- The separable density matrices on two qubits. -/\ndef SimnacherTwoQubit.separableStates :\n    Set (Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :=\n  {ρ | SimnacherTwoQubit.separableCone ρ ∧ ρ.trace = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal D$ and $\\mathcal S$ be the sets of all density matrices and all separable density matrices, respectively. Define $L(A)=\\{\\operatorname{Tr}(\\rho A):\\rho\\in\\mathcal D\\}$ and $L_{\\mathrm{Sep}}(A)=\\{\\operatorname{Tr}(\\rho A):\\rho\\in\\mathcal S\\}$. Both sets lie in $\\mathbb R$, and $\\operatorname{vol}$ is one-dimensional Lebesgue measure (length).",
+      "id": "trace-ranges",
+      "lean_fragment": "noncomputable def SimnacherTwoQubit.numericalRange\n    (X : Set (Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ))\n    (A : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Set ℝ :=\n  (fun ρ => (ρ * A).trace.re) '' X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum ranges over Hermitian observables with nonzero ordinary numerical-range length, as required for the ratio of one independent measurement.",
+      "id": "nonzero-length",
+      "lean_fragment": "A.IsHermitian ∧\n    volume (SimnacherTwoQubit.numericalRange {ρ | SimnacherTwoQubit.IsDensity ρ} A) ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mu_{2,1}=\\min_{\\substack{A=A^\\dagger\\\\ \\operatorname{vol}L(A)>0}}\\frac{\\operatorname{vol}L_{\\mathrm{Sep}}(A)}{\\operatorname{vol}L(A)}=\\frac12.$$\n\nThat is, every such observable has ratio at least $1/2$, and some such observable attains $1/2$.",
+      "id": "least-ratio",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsLeast {r : ℝ≥0∞ | ∃ A : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,\n    A.IsHermitian ∧\n    volume (SimnacherTwoQubit.numericalRange {ρ | SimnacherTwoQubit.IsDensity ρ} A) ≠ 0 ∧\n    r = volume (SimnacherTwoQubit.numericalRange SimnacherTwoQubit.separableStates A) /\n      volume (SimnacherTwoQubit.numericalRange {ρ | SimnacherTwoQubit.IsDensity ρ} A)} (1 / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72a303ce5074149bf8f43a2d28515b661c35b52a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses a lower bound of one half for every Hermitian two-qubit observable of positive ordinary range length, together with attainment by an observable in that class.",
+      "credit": "Timo Simnacher, Jakub Czartowski, Konrad Szymański and Karol Życzkowski posed Conjecture Eight in 2021. Their Proposition Seven gives the lower bound of the square root of two minus one. Their Bell-state projector attains one half. The fixed Trureturing theorem proves that one half is the minimum.",
+      "motivation": "One experimental measurement can certify entanglement when its confidence region misses the interval of separable expectations. The minimum quantifies how small this interval can be relative to the ordinary numerical range.",
+      "statement": "Let $L(A)$ and $L_{\\mathrm{Sep}}(A)$ be the numerical ranges of a single Hermitian observable $A$ on $\\mathbb C^2\\otimes\\mathbb C^2$, over all density matrices and over separable density matrices, respectively. Prove that\n\n$$\\mu_{2,1}=\\min_{\\substack{A=A^\\dagger\\\\ \\operatorname{vol}L(A)>0}}\\frac{\\operatorname{vol}L_{\\mathrm{Sep}}(A)}{\\operatorname{vol}L(A)}=\\frac12.$$\n\nThat is, every such observable has ratio at least $1/2$, and some such observable attains $1/2$.",
+      "title": "Simnacher–Czartowski–Szymański–Życzkowski Conjecture 8 on the minimal separable numerical range ratio"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求每个普通数值域长度为正的双量子比特厄米可观测量，其可分数值域长度与普通长度之比至少为二分之一，并要求有一个合格观测量达到该值。",
+      "credit": "Timo Simnacher、Jakub Czartowski、Konrad Szymański 和 Karol Życzkowski 于二〇二一年提出猜想八。原论文命题七给出二的平方根减一的下界，紧接猜想的贝尔态投影算符达到二分之一。所引 Trureturing 固定版本定理证明二分之一是最小值。",
+      "motivation": "若单次测量的实验置信区域与可分态的期望值区间不相交，就可以据此认证纠缠。这个最小长度比刻画可分区间相对普通数值域能有多小。",
+      "statement": "设 $L(A)$ 与 $L_{\\mathrm{Sep}}(A)$ 分别为双量子比特系统 $\\mathbb C^2\\otimes\\mathbb C^2$ 上单个厄米可观测量 $A$ 在全体密度矩阵和可分密度矩阵上的数值域。证明\n\n$$\\mu_{2,1}=\\min_{\\substack{A=A^\\dagger\\\\ \\operatorname{vol}L(A)>0}}\\frac{\\operatorname{vol}L_{\\mathrm{Sep}}(A)}{\\operatorname{vol}L(A)}=\\frac12.$$\n\n即每个满足条件的可观测量的比值至少为 $1/2$，并且存在一个满足条件的可观测量达到 $1/2$。",
+      "title": "Simnacher、Czartowski、Szymański 与 Życzkowski 猜想 8：双量子比特的最小可分数值域长度比"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194020-F118-SimnacherTwoQubitSeparableNumericalRangeRatio",
+  "review_scope": {
+    "boundary_cases": "A scalar observable gives a singleton ordinary range with zero length. The positive-length premise excludes this case. Ordinary lengths are finite by boundedness of expectation values on the compact state space.",
+    "correspondence": {
+      "conclusion": "Every eligible observable has separable length divided by ordinary length at least one half. There exists an eligible observable for which this ratio equals one half.",
+      "correspondence": "The local Lean state and range definitions give the same sets as the manuscript. Real parts leave the trace expectations unchanged for Hermitian inputs, and the least-element predicate enforces the lower bound and its attainment.",
+      "definitions": "Definition One restricts trace expectations to a specified state set. Equation One describes separability by convex combinations of tensor products, and Definition Two specifies the length ratio in the one-measurement case.",
+      "hypotheses": "The observable is Hermitian on the complex tensor product of two two-dimensional Hilbert spaces. Definition Two uses independent measurements. In Proposition Three, a single observable remains independent after removing its scalar part exactly when its ordinary range has positive length.",
+      "reviewer": "site-review-EjngOLudqURHkfBcGONl7RE1IRKvy4CPXBBJaX2JDM0",
+      "scope": "The proposition covers one measurement on exactly two qubits. The jointly measured area conjectures and the convex-body projection questions have their own statements and proof obligations.",
+      "source_statement": "Page four of arXiv version one, Section Two B, states in Conjecture Eight that the minimal volume ratio for a single measurement on a two-qubit system is one half. The frozen English and Chinese statements express this same minimum as an attained universal lower bound."
+    },
+    "dependencies": "The frozen target imports Mathlib for complex matrices, positivity, Kronecker products, traces, real Lebesgue measure and least elements. The fixed Trureturing result is imported by the proposed solution file.",
+    "domains": "The joint system consists of complex matrices with row and column indices given by pairs of two-element indices. The ranges are real sets, and their Lebesgue lengths and quotient take values in the extended nonnegative reals.",
+    "nonvacuity": "The Bell-state projector given immediately after the conjecture has an ordinary numerical range of length one. It supplies an admissible observable and gives the separable length ratio of one half.",
+    "preparer": "site-publication-72a303ce5074149bf8f43a2d28515b661c35b52a",
+    "reviewer": "site-review-EjngOLudqURHkfBcGONl7RE1IRKvy4CPXBBJaX2JDM0",
+    "source_sha256": "4259064553a8e8c2614456a408452e76759510780c63b1fc9cff5fa8cfd1d9c5",
+    "target_digest": "c03aa7f84597f376cf795cb6d808f252b3184e3fc9a86aef94ba36a23ed64bfd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timo Simnacher",
+      "Jakub Czartowski",
+      "Konrad Szymański",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section Two, subsection B, Two qubits, page four. See Conjecture Eight and the Bell-state projector example immediately following it. See also Definitions One and Two on pages two and three, Proposition Seven, Appendix D on pages twelve and thirteen, and the restatement in Section Four on page seven.",
+    "path": "README.md",
+    "prior_credit": "Timo Simnacher, Jakub Czartowski, Konrad Szymański and Karol Życzkowski posed Conjecture Eight in 2021. In Proposition Seven they proved the lower bound of the square root of two minus one. The Bell-state projector immediately after the conjecture attains one half. The cited fixed Trureturing theorem proves that one half is the least ratio among all eligible Hermitian two-qubit observables.",
+    "revision": "72a303ce5074149bf8f43a2d28515b661c35b52a",
+    "sha256": "4259064553a8e8c2614456a408452e76759510780c63b1fc9cff5fa8cfd1d9c5"
+  },
+  "source_digest": "4259064553a8e8c2614456a408452e76759510780c63b1fc9cff5fa8cfd1d9c5",
+  "sources": {
+    "README.md": {
+      "sha256": "4259064553a8e8c2614456a408452e76759510780c63b1fc9cff5fa8cfd1d9c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix MeasureTheory Complex Set\nopen scoped Kronecker ComplexOrder ENNReal\n\n/-- The density-matrix condition on two qubits. -/\ndef SimnacherTwoQubit.IsDensity\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\n/-- Finite sums of tensor products of positive semidefinite local matrices. -/\ndef SimnacherTwoQubit.separableCone\n    (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n  ∃ k : ℕ,\n    ∃ A : Fin k → Matrix (Fin 2) (Fin 2) ℂ,\n      ∃ B : Fin k → Matrix (Fin 2) (Fin 2) ℂ,\n        (∀ i, (A i).PosSemidef ∧ (B i).PosSemidef) ∧\n          ρ = ∑ i : Fin k, A i ⊗ₖ B i\n\n/-- The separable density matrices on two qubits. -/\ndef SimnacherTwoQubit.separableStates :\n    Set (Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) :=\n  {ρ | SimnacherTwoQubit.separableCone ρ ∧ ρ.trace = 1}\n\n/-- Definition 1 for a single observable. The trace is real for the relevant matrices. -/\nnoncomputable def SimnacherTwoQubit.numericalRange\n    (X : Set (Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ))\n    (A : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Set ℝ :=\n  (fun ρ => (ρ * A).trace.re) '' X\n\n/-- Conjecture 8: the minimum of the length ratios is one half. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast {r : ℝ≥0∞ | ∃ A : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ,\n    A.IsHermitian ∧\n    volume (SimnacherTwoQubit.numericalRange {ρ | SimnacherTwoQubit.IsDensity ρ} A) ≠ 0 ∧\n    r = volume (SimnacherTwoQubit.numericalRange SimnacherTwoQubit.separableStates A) /\n      volume (SimnacherTwoQubit.numericalRange {ρ | SimnacherTwoQubit.IsDensity ρ} A)} (1 / 2)\n",
+    "state": "preparing",
+    "target_digest": "c03aa7f84597f376cf795cb6d808f252b3184e3fc9a86aef94ba36a23ed64bfd"
+  },
+  "target_id": "proposition"
+}
