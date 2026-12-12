@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194020-F118-SimnacherTwoQubitSeparableNumericalRangeRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $L(A)$ and $L_{\\mathrm{Sep}}(A)$ be the numerical ranges of a single Hermitian observable $A$ on $\\mathbb C^2\\otimes\\mathbb C^2$, over all density matrices and over separable density matrices, respectively. Prove that\n\n$$\\mu_{2,1}=\\min_{\\substack{A=A^\\dagger\\\\ \\operatorname{vol}L(A)>0}}\\frac{\\operatorname{vol}L_{\\mathrm{Sep}}(A)}{\\operatorname{vol}L(A)}=\\frac12.$$\n\nThat is, every such observable has ratio at least $1/2$, and some such observable attains $1/2$.",
+          "title": "Simnacher–Czartowski–Szymański–Życzkowski Conjecture 8 on the minimal separable numerical range ratio",
+          "value": "The conjecture fixes the smallest possible relative length of the separable numerical range for one two-qubit observable. Smaller ratios generically make it easier for an experimental confidence region to be disjoint from the separable numerical range, as discussed in Section I B."
+        },
+        "zh": {
+          "statement": "设 $L(A)$ 与 $L_{\\mathrm{Sep}}(A)$ 分别为双量子比特系统 $\\mathbb C^2\\otimes\\mathbb C^2$ 上单个厄米可观测量 $A$ 在全体密度矩阵和可分密度矩阵上的数值域。证明\n\n$$\\mu_{2,1}=\\min_{\\substack{A=A^\\dagger\\\\ \\operatorname{vol}L(A)>0}}\\frac{\\operatorname{vol}L_{\\mathrm{Sep}}(A)}{\\operatorname{vol}L(A)}=\\frac12.$$\n\n即每个满足条件的可观测量的比值至少为 $1/2$，并且存在一个满足条件的可观测量达到 $1/2$。",
+          "title": "Simnacher、Czartowski、Szymański 与 Życzkowski 猜想 8：双量子比特的最小可分数值域长度比",
+          "value": "该猜想确定单个双量子比特可观测量的可分数值域相对长度的最小值。第 I B 节指出，较小的比值通常使实验置信区域更容易与可分数值域不相交，从而有利于纠缠检测。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Timo Simnacher",
+          "Jakub Czartowski",
+          "Konrad Szymański",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section II B (Two qubits), p. 4, Conjecture 8 and the immediately following Bell-projector example. Definitions 1 and 2 are on pp. 2–3. See also Proposition 7 and Appendix D, pp. 12–13, and the restatement in Section IV, p. 7.",
+        "path": "README.md",
+        "prior_credit": "The four authors formulated Conjecture 8 in 2021. Proposition 7 proves the lower bound $\\sqrt{2}-1$, and the example immediately after Conjecture 8 attains the ratio $1/2$ using the Bell-state projector. The cited fixed TrureTuring theorem proves that $1/2$ is the least ratio over all eligible Hermitian two-qubit observables.",
+        "revision": "86f69297f00501077986c2f7cbe1c88b08cbd3ea",
+        "sha256": "2999a6d43b8c72a39aa918cd364de8e4f13f63a834e626eecb14f3bb335c10b0"
+      },
+      "state": "preparing",
+      "target_digest": "c03aa7f84597f376cf795cb6d808f252b3184e3fc9a86aef94ba36a23ed64bfd"
+    }
+  }
 }
